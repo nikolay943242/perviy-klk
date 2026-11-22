@@ -75,30 +75,34 @@ dropZone.addEventListener("drop", function (event) {
 });
 
 // ЗАДАНИЕ 4. ПРОКРУТКА
+
 let scrollCompleted = false;
+
 scrollBox.addEventListener("scroll", function () {
-    // Насколько прокрутили текст
-    let position = scrollBox.scrollTop;
 
-    // Высота видимой области
-    let height = scrollBox.clientHeight;
+    const bottom =
+        scrollBox.scrollTop + scrollBox.clientHeight;
 
-    // Полная высота текста
-    let total = scrollBox.scrollHeight;
-
-    // Проверяем достижение конца
-    if (position + height >= total - 10 && !scrollCompleted) {
+    if (
+        bottom >= scrollBox.scrollHeight - 5 &&
+        !scrollCompleted
+    ) {
 
         scrollCompleted = true;
 
-        // Сообщение об успехе
-        result4.textContent = "Отлично! Задание выполнено!";
+        result4.textContent =
+            "Отлично! Вы прокрутили текст до конца!";
 
-        // Показываем поздравление
+        // Показываем завершение урока
         finish.classList.remove("hidden");
 
-        // Сохраняем результат
-        localStorage.setItem("mouseLesson", "completed");
+        // Сохраняем прохождение
+        localStorage.setItem(
+            "mouseLesson",
+            "completed"
+        );
 
     }
+
 });
+
