@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Клавиатура — Первый клик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>⌨️ Работа с клавиатурой</h1>
+        <p>Учимся печатать и использовать клавиши</p>
+    </header>
+
+    <main>
+
+        <div class="training">
+
+            <!-- Первое задание -->
+            <div id="keyboardTask1">
+
+                <h2>Задание 1. Найдите букву А</h2>
+
+                <p class="instruction">
+                    Переключите клавиатуру на русский язык.
+                    Нажмите русскую букву А.
+                </p>
+
+                <div class="letter">А</div>
+
+                <input
+                    type="text"
+                    id="letterInput"
+                    placeholder="Нажмите букву А"
+                    maxlength="1"
+                    autocomplete="off"
+                >
+
+                <p id="keyboardResult1"></p>
+
+            </div>
+
+            <!-- Второе задание -->
+            <div id="keyboardTask2" class="hidden">
+
+                <h2>Задание 2. Напечатайте слово</h2>
+
+                <p class="instruction">
+                    Напечатайте слово КОТ.
+                </p>
+
+                <div class="letter">КОТ</div>
+
+                <input
+                    type="text"
+                    id="wordInput"
+                    placeholder="Введите слово"
+                    autocomplete="off"
+                >
+
+                <p id="keyboardResult2"></p>
+
+            </div>
+            <!-- Задание 3. Backspace -->
+    <div id="keyboardTask3" class="hidden">
+
+        <h2>Задание 3. Исправление ошибки</h2>
+
+        <p class="instruction">
+            В поле уже написано слово с ошибкой.
+            Нажмите Backspace, чтобы удалить
+            последнюю букву.
+        </p>
+
+        <input
+            type="text"
+            id="backspaceInput"
+            value="КОТТ"
+            autocomplete="off"
+        >
+
+        <p id="keyboardResult3"></p>
+
+    </div>
+
+
+    <!-- Задание 4. Enter -->
+    <div id="keyboardTask4" class="hidden">
+
+        <h2>Задание 4. Клавиша Enter</h2>
+
+        <p class="instruction">
+            Введите слово ГОТОВО
+            и нажмите клавишу Enter.
+        </p>
+
+        <input
+            type="text"
+            id="enterInput"
+            placeholder="Введите ГОТОВО"
+            autocomplete="off"
+        >
+
+        <p id="keyboardResult4"></p>
+
+    </div>
+
+
+    <!-- Задание 5. Shift и пробел -->
+    <div id="keyboardTask5" class="hidden">
+
+        <h2>Задание 5. Печатаем предложение</h2>
+
+        <p class="instruction">
+            Напечатайте фразу «Привет мир».
+            Первую букву сделайте заглавной,
+            используя Shift.
+            Между словами нажмите пробел.
+        </p>
+
+        <input
+            type="text"
+            id="sentenceInput"
+            placeholder="Напечатайте фразу"
+            autocomplete="off"
+        >
+
+        <p id="keyboardResult5"></p>
+
+    </div>
+
+
+    <!-- Завершение урока -->
+    <div id="keyboardFinish" class="hidden">
+
+        <h2>🎉 Поздравляем!</h2>
+
+        <p class="finish-text">
+            Вы успешно прошли урок
+            «Работа с клавиатурой»!
+        </p>
+
+        <h3>Ваш результат: 5 из 5</h3>
+
+        <a href="index.html" class="finish-button">
+            Вернуться к урокам
+        </a>
+
+    </div>
+            <p>
+                <a href="index.html">
+                    ← Вернуться к выбору уроков
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="keyboard.js"></script>
+
+</body>
+</html>

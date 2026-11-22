@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Файлы и папки — Первый клик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>📁 Файлы и папки</h1>
+        <p>Учимся работать с документами и папками</p>
+    </header>
+
+    <main>
+
+        <div class="training">
+
+            <h2>Учебный Проводник</h2>
+
+            <p id="fileInstruction" class="instruction">
+                Задание 1. Создайте папку с названием
+                «Мои фото».
+            </p>
+
+            <!-- Кнопки управления -->
+            <div class="file-toolbar">
+
+                <button id="createFolder">
+                    Создать папку
+                </button>
+
+                <button id="renameFolder">
+                    Переименовать
+                </button>
+
+                <button id="deleteFolder">
+                    Удалить
+                </button>
+                <button id="openTrash">
+                    Открыть корзину
+                </button>
+
+            </div>
+
+            <!-- Учебное окно Проводника -->
+            <div class="file-explorer">
+
+                <h3>📂 Мои документы</h3>
+
+                <div id="folderList">
+
+                    <div class="file-item" data-name="Документы">
+                        📁 Документы
+                    </div>
+
+                    <div class="file-item" data-name="Фотографии">
+                        📁 Фотографии
+                    </div>
+
+                </div>
+                <!-- Учебная корзина -->
+                <div id="trashArea" class="hidden">
+
+                    <h3>🗑 Корзина</h3>
+
+                <div id="trashList"></div>
+
+                <button id="restoreFolder">
+                    Восстановить папку
+                </button>
+
+                </div>
+
+            </div>
+
+            <p id="fileResult"></p>
+
+            <!-- Завершение урока -->
+            <div id="filesFinish" class="hidden">
+
+                <h2>🎉 Поздравляем!</h2>
+
+                <p class="finish-text">
+                    Вы научились работать с папками!
+                </p>
+
+                <h3>Результат: 5 из 5</h3>
+
+                <a href="index.html" class="finish-button">
+                    Вернуться к урокам
+                </a>
+
+            </div>
+
+            <p>
+                <a href="index.html">
+                    ← Вернуться к выбору уроков
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="files.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Первый клик</title>
+    <link rel="stylesheet" href="style.css">   
+</head>
+
+<body>
+
+    <header>
+        <h1>Первый клик</h1>
+        <p>Учимся пользоваться компьютером просто и понятно</p>
+    </header>
+
+    <main>
+
+        <div class="progress">
+            <h2>Ваш прогресс обучения</h2>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressText">Пройдено 0 из 5 уроков</p>
+        </div>
+
+        <h2>Выберите урок</h2>
+
+        <div class="lessons">
+
+            <div class="lesson">
+                <div class="icon">🖱️</div>
+                <h3>Работа с мышью</h3>
+                <p id="mouseStatus">Не пройдено</p>
+                <p>Клик, двойной клик, прокрутка и перетаскивание</p>
+                <a href="mouse.html">
+                    <button>Начать урок</button>
+                </a>
+            </div>
+
+            <div class="lesson">
+                <div class="icon">⌨️</div>
+                <h3>Клавиатура</h3>
+                <p>Учимся печатать и пользоваться основными клавишами</p>
+                <a href="keyboard.html">
+                <button>Начать урок</button>
+                </a>
+            </div>
+
+            <div class="lesson">
+
+                <div class="icon">📁</div>
+
+                <h3>Файлы и папки</h3>
+
+                <p>Создаём, открываем и находим файлы</p>
+
+                <a href="files.html" class="lesson-link">
+                    Начать урок
+                </a>
+
+            </div>
+
+            <div class="lesson">
+
+            <div class="icon">🌐</div>
+
+                <h3>Интернет</h3>
+
+                <p>Учимся пользоваться браузером и искать информацию</p>
+
+                <a href="internet.html" class="lesson-link">
+                    Начать урок
+                </a>
+
+            </div>
+
+            <div class="lesson">
+                <div class="icon">🛡️</div>
+                <h3>Безопасность</h3>
+                <p>Учимся распознавать мошенников и опасные сообщения</p>
+                <button>Начать урок</button>
+            </div>
+
+        </div>
+
+    </main>
+<script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+header {
+    text-align: center;
+    background-color: white;
+    padding: 35px 20px;
+}
+
+h1 {
+    font-size: 52px;
+    margin: 0;
+}
+
+header p {
+    font-size: 24px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.lesson {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.icon {
+    font-size: 55px;
+}
+
+.lesson h3 {
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.lesson p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+button {
+    font-size: 20px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+.training {
+    background-color: white;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.instruction {
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+#trainingButton {
+    font-size: 26px;
+    padding: 25px 45px;
+    margin: 30px;
+}
+
+#result {
+    font-size: 26px;
+    font-weight: bold;
+    min-height: 40px;
+}
+.hidden {
+    display: none;
+}
+#dragObject {
+    width: 150px;
+    padding: 25px;
+    margin: 30px auto;
+    background-color: #1976d2;
+    color: white;
+    font-size: 20px;
+    border-radius: 12px;
+    cursor: grab;
+}
+
+#dropZone {
+    width: 300px;
+    height: 150px;
+    margin: 30px auto;
+    border: 4px dashed #555;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+#result3 {
+    font-size: 26px;
+    font-weight: bold;
+}
+/* Окно с прокруткой */
+#scrollBox { 
+    height: 220px; 
+    overflow-y: auto;
+    border: 3px solid #1976d2;
+    border-radius: 15px;
+
+    padding: 20px;
+    margin: 30px auto;
+
+    background-color: #f0f7ff;
+    text-align: left;
+}
+#scrollBox p { 
+    font-size: 22px; 
+    line-height: 1.8; 
+    margin-bottom: 35px; 
+}
+/* Результат четвёртого задания */
+#result4 { 
+    font-size: 26px; 
+    font-weight: bold; 
+    color: green; 
+}
+/* Экран завершения */
+#finish { 
+    text-align: center; 
+    padding: 30px; 
+}
+.finish-text { 
+    font-size: 26px; 
+}
+.finish-button { 
+    display: inline-block; 
+    background-color: #1976d2; 
+    color: white;
+    
+    padding: 20px 35px;
+    border-radius: 12px;
+
+    font-size: 22px;
+    text-decoration: none;
+
+    margin-top: 20px;
+}
+/* Прогресс обучения */
+
+.progress {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.progress-bar {
+    height: 25px;
+    background-color: #dddddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #28a745;
+    transition: width 0.5s;
+}
+
+#progressText {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+#mouseStatus {
+    font-size: 20px;
+    font-weight: bold;
+    color: #777777;
+}
+
+#mouseStatus.completed {
+    color: #28a745;
+}
+/* Тренажёр клавиатуры */
+
+.letter {
+    font-size: 70px;
+    font-weight: bold;
+    color: #1976d2;
+    margin: 30px 0;
+}
+
+#letterInput,
+#wordInput {
+    font-size: 30px;
+    padding: 20px;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+
+    border: 3px solid #1976d2;
+    border-radius: 12px;
+}
+
+#keyboardResult1,
+#keyboardResult2 {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+.hidden {
+    display: none;
+}
+/* Дополнительные упражнения клавиатуры */
+
+#backspaceInput,
+#enterInput,
+#sentenceInput {
+    font-size: 28px;
+    padding: 20px;
+    width: 80%;
+    max-width: 450px;
+    text-align: center;
+    border: 3px solid #1976d2;
+    border-radius: 12px;
+}
+
+#keyboardResult3,
+#keyboardResult4,
+#keyboardResult5 {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+/* Удобное выделение поля */
+
+input:focus {
+    outline: 4px solid #90caf9;
+}
+/* Тренажёр файлов и папок */
+
+.file-toolbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.file-toolbar button {
+    font-size: 18px;
+    padding: 15px;
+    margin: 0;
+    background-color: #1976d2;
+    color: white;
+}
+
+.file-explorer {
+    background-color: #f0f7ff;
+    border: 3px solid #1976d2;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 250px;
+    text-align: left;
+}
+
+.file-explorer h3 {
+    font-size: 24px;
+}
+
+.file-item {
+    font-size: 23px;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.file-item:hover {
+    background-color: #e3f2fd;
+}
+
+.file-item.selected {
+    border-color: #1976d2;
+    background-color: #bbdefb;
+}
+
+#fileResult {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 40px;
+}
+.lesson-link {
+    display: inline-block;
+    font-size: 20px;
+    padding: 15px 30px;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.lesson-link:hover {
+    background-color: #125ca8;
+}
+/* Учебная корзина */
+
+#trashArea {
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px dashed #777;
+    border-radius: 12px;
+    background-color: #fff8e1;
+}
+
+#trashList {
+    margin: 20px 0;
+}
+
+#restoreFolder {
+    background-color: #28a745;
+    color: white;
+    font-size: 20px;
+    padding: 15px 25px;
+}
+
+.hidden {
+    display: none;
+}
+/* Учебный браузер */
+
+.browser {
+    border: 3px solid #1976d2;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: white;
+    margin: 25px 0;
+}
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background-color: #e3f2fd;
+}
+
+.browser-toolbar button {
+    font-size: 17px;
+    padding: 12px;
+    margin: 0;
+    background-color: #1976d2;
+    color: white;
+}
+
+#addressInput {
+    flex: 1;
+    min-width: 0;
+    font-size: 20px;
+    padding: 12px;
+    border: 2px solid #90caf9;
+    border-radius: 8px;
+}
+
+#browserContent {
+    padding: 35px 20px;
+    min-height: 260px;
+    text-align: center;
+}
+
+#browserContent p {
+    font-size: 21px;
+}
+
+#browserContent input {
+    font-size: 20px;
+    padding: 12px;
+    max-width: 90%;
+    border-radius: 8px;
+    border: 2px solid #90caf9;
+}
+
+#internetResult {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+.search-result {
+    display: block;
+    padding: 18px;
+    margin: 15px 0;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    color: #1976d2;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.search-result:hover {
+    background-color: #e3f2fd;
+}

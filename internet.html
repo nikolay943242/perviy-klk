@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Интернет — Первый клик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌐 Интернет</h1>
+        <p>Учимся пользоваться браузером</p>
+    </header>
+
+    <main>
+
+        <div class="training">
+
+            <h2>Учебный браузер</h2>
+
+            <p id="internetInstruction" class="instruction">
+                Задание 1. Введите адрес example.com
+                в адресную строку и нажмите Enter.
+            </p>
+
+            <!-- Учебный браузер -->
+            <div class="browser">
+
+                <div class="browser-toolbar">
+
+                    <button id="browserBack">← Назад</button>
+
+                    <input
+                        type="text"
+                        id="addressInput"
+                        placeholder="Адрес сайта"
+                        autocomplete="off"
+                    >
+
+                    <button id="browserGo">Перейти</button>
+
+                </div>
+
+                <!-- Содержимое страницы -->
+                <div id="browserContent">
+
+                    <h2>Добро пожаловать!</h2>
+
+                    <p>
+                        Это учебный браузер.
+                        Здесь можно безопасно
+                        тренироваться.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p id="internetResult"></p>
+
+            <!-- Завершение урока -->
+            <div id="internetFinish" class="hidden">
+
+                <h2>🎉 Поздравляем!</h2>
+
+                <p class="finish-text">
+                    Вы научились пользоваться браузером!
+                </p>
+
+                <h3>Результат: 4 из 4</h3>
+
+                <a href="index.html" class="finish-button">
+                    Вернуться к урокам
+                </a>
+
+            </div>
+
+            <p>
+                <a href="index.html">
+                    ← Вернуться к выбору уроков
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="internet.js"></script>
+
+</body>
+</html>
