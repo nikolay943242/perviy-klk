@@ -1,25 +1,43 @@
-// Всего уроков на сайте 
-const totalLessons = 5;
-// Считаем пройденные уроки 
-let completedLessons = 0;
-// Проверяем урок по работе с мышью 
-const mouseCompleted = localStorage.getItem("mouseLesson");
-// Если урок пройден 
-if (mouseCompleted === "completed") {
-    completedLessons++;
+document.addEventListener("DOMContentLoaded", function () {
 
-    const mouseStatus = document.getElementById("mouseStatus");
+    // Список уроков
+    const lessons = [
+        "mouseLesson",
+        "keyboardLesson",
+        "filesLesson",
+        "internetLesson"
+    ];
 
-    mouseStatus.textContent = "✓ Пройдено";
+    // Считаем завершённые уроки
+    let completed = 0;
 
-    mouseStatus.classList.add("completed");
-}
-// Вычисляем процент 
-const percent = (completedLessons / totalLessons) * 100;
-// Заполняем шкалу 
-document.getElementById("progressFill").style.width = percent + "%";
-// Показываем результат 
-document.getElementById("progressText").textContent = 
-    "Пройдено " + completedLessons +
-    " из " + totalLessons +
-    " уроков (" + percent + "%)";
+    lessons.forEach(function (lesson) {
+
+        if (localStorage.getItem(lesson) === "completed") {
+            completed++;
+        }
+
+    });
+
+    // Рассчитываем процент
+    const percent = Math.round(
+        completed / lessons.length * 100
+    );
+
+    // Находим элементы прогресса
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    // Обновляем шкалу
+    if (progressBar) {
+        progressBar.style.width = percent + "%";
+    }
+
+    // Обновляем надпись
+    if (progressText) {
+        progressText.textContent =
+            "Пройдено " + completed + " из " +
+            lessons.length + " уроков (" + percent + "%)";
+    }
+
+});

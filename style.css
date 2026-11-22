@@ -434,3 +434,31 @@ input:focus {
 .search-result:hover {
     background-color: #e3f2fd;
 }
+/* Прогресс обучения */
+
+.progress-section {
+    max-width: 700px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.progress-container {
+    width: 100%;
+    height: 25px;
+    background-color: #dddddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #28a745;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#progressText {
+    font-size: 20px;
+    margin-top: 15px;
+}
