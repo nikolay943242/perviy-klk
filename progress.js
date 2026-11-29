@@ -20,16 +20,33 @@ document.addEventListener("DOMContentLoaded", function () {
         if (isCompleted) {
             completed++;
         }
-
         if (status) {
-            if (isCompleted) {
-                status.textContent = "✓ Урок пройден";
-                status.classList.add("completed");
-            } else {
-                status.textContent = "Не пройдено";
-                status.classList.remove("completed");
-            }
+
+        const card = status.closest(".lesson");
+        const button = card.querySelector("button, .lesson-link");
+
+        if (isCompleted) {
+
+        status.textContent = "✓ Урок пройден";
+        status.classList.add("completed");
+        card.classList.add("lesson-completed");
+
+        if (button) {
+            button.textContent = "Повторить урок";
         }
+
+    } else {
+
+        status.textContent = "Не пройдено";
+        status.classList.remove("completed");
+        card.classList.remove("lesson-completed");
+
+        if (button) {
+            button.textContent = "Начать урок";
+        }
+
+    }
+}
 
     });
 
