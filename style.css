@@ -496,3 +496,88 @@ input:focus {
 #internetStatus.completed {
     color: green;
 }
+/* УРОК БЕЗОПАСНОСТИ */
+
+#safetyTask {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+}
+#questionNumber {
+    color: #666666;
+    font-size: 22px;
+}
+
+#safetyQuestion {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Варианты ответов */
+
+#safetyAnswers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#safetyAnswers button {
+    width: 100%;
+    padding: 20px;
+    margin: 0;
+    font-size: 22px;
+    background-color: #eaf4ff;
+    color: #222222;
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#safetyAnswers button:hover {
+    background-color: #d0e7ff;
+}
+
+/* Результат ответа */
+
+#safetyResult {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* Следующее задание */
+
+#nextSafety {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+}
+
+/* Завершение урока */
+
+#safetyFinish {
+    background-color: #e8f5e9;
+    border: 2px solid #28a745;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+#safetyFinish h2 {
+    color: #28a745;
+}
+
+#safetyStatus {
+    color: gray;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#safetyStatus.completed {
+    color: green;
+}
