@@ -62,3 +62,24 @@ document.addEventListener("DOMContentLoaded", function () {
         lessons.length + " уроков (" + percent + "%)";
 
 });
+// Сброс прогресса обучения
+
+document.getElementById("resetProgress").addEventListener("click", function () {
+
+    const confirmation = confirm(
+        "Вы действительно хотите сбросить прогресс? Все результаты обучения будут удалены."
+    );
+
+    if (confirmation) {
+
+        localStorage.removeItem("mouseLesson");
+        localStorage.removeItem("keyboardLesson");
+        localStorage.removeItem("filesLesson");
+        localStorage.removeItem("internetLesson");
+        localStorage.removeItem("safetyLesson");
+
+        location.reload();
+
+    }
+
+});
