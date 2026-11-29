@@ -1,52 +1,58 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Список уроков
+    // Список уроков и их статусов
     const lessons = [
-        "mouseLesson",
-        "keyboardLesson",
-        "filesLesson",
-        "internetLesson"
+        ["mouseLesson", "mouseStatus"],
+        ["keyboardLesson", "keyboardStatus"],
+        ["filesLesson", "filesStatus"],
+        ["internetLesson", "internetStatus"]
     ];
 
     // Количество пройденных уроков
     let completed = 0;
 
+    // Проверяем каждый урок
     lessons.forEach(function (lesson) {
 
-        if (localStorage.getItem(lesson) === "completed") {
+        const status = document.getElementById(lesson[1]);
+
+        if (localStorage.getItem(lesson[0]) === "completed") {
+
             completed++;
+
+            if (status) {
+                status.textContent = "✓ Урок пройден";
+                status.classList.add("completed");
+            }
+
+        } else {
+
+            if (status) {
+                status.textContent = "Не пройдено";
+                status.classList.remove("completed");
+            }
+
         }
 
     });
 
-    // Расчёт процента
+    // Рассчитываем процент прохождения
     const percent = Math.round(
         completed / lessons.length * 100
     );
 
-    // Обновление полоски прогресса
+    // Обновляем шкалу прогресса
     const progressBar = document.getElementById("progressBar");
     const progressText = document.getElementById("progressText");
 
-    progressBar.style.width = percent + "%";
+    if (progressBar) {
+        progressBar.style.width = percent + "%";
+    }
 
-    progressText.textContent =
-        "Пройдено " + completed + " из " +
-        lessons.length + " уроков (" + percent + "%)";
-
-    // Обновление статуса урока мыши
-    const mouseStatus = document.getElementById("mouseStatus");
-
-    if (localStorage.getItem("mouseLesson") === "completed") {
-
-        mouseStatus.textContent = "✓ Урок пройден";
-        mouseStatus.classList.add("completed");
-
-    } else {
-
-        mouseStatus.textContent = "Не пройдено";
-        mouseStatus.classList.remove("completed");
-
+    if (progressText) {
+        progressText.textContent =
+            "Пройдено " + completed + " из " +
+            lessons.length + " уроков (" + percent + "%)";
     }
 
 });
