@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "internetLesson"
     ];
 
-    // Считаем завершённые уроки
+    // Количество пройденных уроков
     let completed = 0;
 
     lessons.forEach(function (lesson) {
@@ -19,25 +19,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Рассчитываем процент
+    // Расчёт процента
     const percent = Math.round(
         completed / lessons.length * 100
     );
 
-    // Находим элементы прогресса
+    // Обновление полоски прогресса
     const progressBar = document.getElementById("progressBar");
     const progressText = document.getElementById("progressText");
 
-    // Обновляем шкалу
-    if (progressBar) {
-        progressBar.style.width = percent + "%";
-    }
+    progressBar.style.width = percent + "%";
 
-    // Обновляем надпись
-    if (progressText) {
-        progressText.textContent =
-            "Пройдено " + completed + " из " +
-            lessons.length + " уроков (" + percent + "%)";
+    progressText.textContent =
+        "Пройдено " + completed + " из " +
+        lessons.length + " уроков (" + percent + "%)";
+
+    // Обновление статуса урока мыши
+    const mouseStatus = document.getElementById("mouseStatus");
+
+    if (localStorage.getItem("mouseLesson") === "completed") {
+
+        mouseStatus.textContent = "✓ Урок пройден";
+        mouseStatus.classList.add("completed");
+
+    } else {
+
+        mouseStatus.textContent = "Не пройдено";
+        mouseStatus.classList.remove("completed");
+
     }
 
 });
