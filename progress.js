@@ -1,58 +1,47 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Список уроков и их статусов
     const lessons = [
         ["mouseLesson", "mouseStatus"],
         ["keyboardLesson", "keyboardStatus"],
         ["filesLesson", "filesStatus"],
-        ["internetLesson", "internetStatus"]
+        ["internetLesson", "internetStatus"],
+        ["safetyLesson", "safetyStatus"]
     ];
 
-    // Количество пройденных уроков
     let completed = 0;
 
-    // Проверяем каждый урок
     lessons.forEach(function (lesson) {
 
         const status = document.getElementById(lesson[1]);
 
-        if (localStorage.getItem(lesson[0]) === "completed") {
+        const isCompleted =
+            localStorage.getItem(lesson[0]) === "completed";
 
+        if (isCompleted) {
             completed++;
+        }
 
-            if (status) {
+        if (status) {
+            if (isCompleted) {
                 status.textContent = "✓ Урок пройден";
                 status.classList.add("completed");
-            }
-
-        } else {
-
-            if (status) {
+            } else {
                 status.textContent = "Не пройдено";
                 status.classList.remove("completed");
             }
-
         }
 
     });
 
-    // Рассчитываем процент прохождения
     const percent = Math.round(
         completed / lessons.length * 100
     );
 
-    // Обновляем шкалу прогресса
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
+    document.getElementById("progressBar").style.width =
+        percent + "%";
 
-    if (progressBar) {
-        progressBar.style.width = percent + "%";
-    }
-
-    if (progressText) {
-        progressText.textContent =
-            "Пройдено " + completed + " из " +
-            lessons.length + " уроков (" + percent + "%)";
-    }
+    document.getElementById("progressText").textContent =
+        "Пройдено " + completed + " из " +
+        lessons.length + " уроков (" + percent + "%)";
 
 });
