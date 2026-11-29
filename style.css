@@ -481,3 +481,18 @@ input:focus {
     border-radius: 20px;
     transition: width 0.5s ease;
 }
+#mouseStatus,
+#keyboardStatus,
+#filesStatus,
+#internetStatus {
+    color: gray;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#mouseStatus.completed,
+#keyboardStatus.completed,
+#filesStatus.completed,
+#internetStatus.completed {
+    color: green;
+}
