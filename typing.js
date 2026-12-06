@@ -1,1 +1,449 @@
+// ========================================
+// ТРЕНАЖЁР ПЕЧАТИ
+// ========================================
 
+const texts = {
+    easy: [
+        "мама дом окно книга стол",
+        "ручка школа урок тетрадь",
+        "кошка собака солнце небо"
+    ],
+
+    medium: [
+        "Сегодня хорошая погода.",
+        "Я учусь работать на компьютере.",
+        "Интернет помогает находить информацию."
+    ],
+
+    hard: [
+        "Компьютер помогает людям общаться, находить полезную информацию и решать повседневные задачи.",
+        "Чтобы уверенно пользоваться компьютером, необходимо регулярно тренироваться и изучать новые возможности.",
+        "Важно соблюдать правила безопасности в интернете и никогда не сообщать незнакомым людям свои пароли."
+    ]
+};
+
+const typingText = document.getElementById("typingText");
+const typingInput = document.getElementById("typingInput");
+const typingTime = document.getElementById("typingTime");
+const typingSpeed = document.getElementById("typingSpeed");
+const typingErrors = document.getElementById("typingErrors");
+const typingAccuracy = document.getElementById("typingAccuracy");
+const typingProgress = document.getElementById("typingProgress");
+const typingResult = document.getElementById("typingResult");
+const nextTyping = document.getElementById("nextTyping");
+
+let currentLevel = "easy";
+let currentText = "";
+let startTime = null;
+let timer = null;
+let finished = false;
+let totalErrors = 0;
+let totalTyped = 0;
+let previousInput = "";
+
+// Выбор уровня сложности
+
+function startTyping(level) {
+
+    clearInterval(timer);
+
+    currentLevel = level;
+
+    const variants = texts[level];
+
+    currentText =
+        variants[Math.floor(Math.random() * variants.length)];
+
+    startTime = null;
+    timer = null;
+    finished = false;
+    totalErrors = 0;
+    totalTyped = 0;
+    previousInput = "";
+
+    typingInput.value = "";
+    typingInput.disabled = false;
+    typingInput.maxLength = currentText.length;
+
+    typingTime.textContent = "0 сек.";
+    typingSpeed.textContent = "0 симв./мин.";
+    typingErrors.textContent = "0";
+    typingAccuracy.textContent = "100%";
+    typingProgress.style.width = "0%";
+    typingResult.textContent = "";
+
+    nextTyping.classList.add("hidden");
+
+    document.querySelectorAll(".typing-levels button")
+        .forEach(function(button) {
+            button.classList.remove("active");
+        });
+
+    document.getElementById(level + "Level")
+        .classList.add("active");
+
+    renderText();
+}
+
+// Подсветка символов
+
+function renderText() {
+
+    typingText.innerHTML = "";
+
+    const typed = typingInput.value;
+
+    currentText.split("").forEach(function(char, index) {
+
+        const span = document.createElement("span");
+
+        span.textContent = char;
+
+        if (index < typed.length) {
+
+            if (typed[index] === char) {
+                span.className = "typing-correct";
+            } else {
+                span.className = "typing-wrong";
+            }
+
+        } else if (index === typed.length) {
+
+            span.className = "typing-current";
+
+        }
+
+        typingText.appendChild(span);
+
+    });
+
+}
+
+// Обновление статистики
+
+function updateStats() {
+
+    const typed = typingInput.value;
+
+    let correct = 0;
+
+    for (let i = 0; i < typed.length; i++) {
+
+        if (typed[i] === currentText[i]) {
+            correct++;
+        }
+
+    }
+
+    const elapsed = startTime
+        ? Math.max(1, (Date.now() - startTime) / 1000)
+        : 0;
+
+    const speed = elapsed > 0
+        ? Math.round(correct / elapsed * 60)
+        : 0;
+
+    const accuracy = totalTyped > 0
+        ? Math.round((totalTyped - totalErrors) / totalTyped * 100)
+        : 100;
+
+    typingTime.textContent =
+        Math.floor(elapsed) + " сек.";
+
+    typingSpeed.textContent =
+        speed + " симв./мин.";
+
+    typingErrors.textContent = totalErrors;
+
+    typingAccuracy.textContent = accuracy + "%";
+
+    typingProgress.style.width =
+        (correct / currentText.length * 100) + "%";
+
+}
+
+// Проверка вводимого текста
+
+typingInput.addEventListener("input", function () {
+
+    if (finished) return;
+
+    if (!startTime && typingInput.value.length > 0) {
+
+        startTime = Date.now();
+
+        timer = setInterval(updateStats, 1000);
+
+    }
+
+    const typed = typingInput.value;
+
+    // Учитываем новые и исправленные символы
+
+    for (let i = 0; i < typed.length; i++) {
+
+        if (typed[i] !== previousInput[i]) {
+
+            totalTyped++;
+
+            if (typed[i] !== currentText[i]) {
+                totalErrors++;
+            }
+
+        }
+
+    }
+
+    previousInput = typed;
+
+    renderText();
+    updateStats();
+
+    if (typed === currentText) {
+
+        finished = true;
+
+        clearInterval(timer);
+
+        typingInput.disabled = true;
+
+        typingResult.textContent =
+            "✓ Отлично! Вы успешно напечатали текст!";
+
+        typingResult.style.color = "green";
+
+        nextTyping.classList.remove("hidden");
+
+    }
+
+});
+
+// Запрет вставки готового текста
+
+typingInput.addEventListener("paste", function(event) {
+    event.preventDefault();
+});
+
+typingInput.addEventListener("drop", function(event) {
+    event.preventDefault();
+});
+
+// Кнопки выбора уровня
+
+document.getElementById("easyLevel")
+    .addEventListener("click", function() {
+        startTyping("easy");
+    });
+
+document.getElementById("mediumLevel")
+    .addEventListener("click", function() {
+        startTyping("medium");
+    });
+
+document.getElementById("hardLevel")
+    .addEventListener("click", function() {
+        startTyping("hard");
+    });
+
+document.getElementById("restartTyping")
+    .addEventListener("click", function() {
+        startTyping(currentLevel);
+    });
+
+
+// ========================================
+// ТРЕНАЖЁР ГОРЯЧИХ КЛАВИШ
+// ========================================
+
+const hotkeys = [
+    {
+        question: "Скопируйте текст",
+        key: "C",
+        code: "KeyC",
+        hint: "Ctrl + C — копирование"
+    },
+    {
+        question: "Вставьте текст",
+        key: "V",
+        code: "KeyV",
+        hint: "Ctrl + V — вставка"
+    },
+    {
+        question: "Вырежьте текст",
+        key: "X",
+        code: "KeyX",
+        hint: "Ctrl + X — вырезание"
+    },
+    {
+        question: "Отмените последнее действие",
+        key: "Z",
+        code: "KeyZ",
+        hint: "Ctrl + Z — отмена действия"
+    },
+    {
+        question: "Выделите весь текст",
+        key: "A",
+        code: "KeyA",
+        hint: "Ctrl + A — выделение всего текста"
+    },
+    {
+        question: "Сохраните документ",
+        key: "S",
+        code: "KeyS",
+        hint: "Ctrl + S — сохранение"
+    },
+    {
+        question: "Выполните поиск",
+        key: "F",
+        code: "KeyF",
+        hint: "Ctrl + F — поиск"
+    },
+    {
+        question: "Отправьте документ на печать",
+        key: "P",
+        code: "KeyP",
+        hint: "Ctrl + P — печать"
+    }
+];
+
+const hotkeysSection =
+    document.getElementById("hotkeysSection");
+
+const hotkeyInput =
+    document.getElementById("hotkeyInput");
+
+const hotkeyResult =
+    document.getElementById("hotkeyResult");
+
+const nextHotkey =
+    document.getElementById("nextHotkey");
+
+let currentHotkey = 0;
+let hotkeyCompleted = false;
+
+// Показ задания
+
+function showHotkey() {
+
+    const task = hotkeys[currentHotkey];
+
+    hotkeyCompleted = false;
+
+    document.getElementById("hotkeyNumber")
+        .textContent =
+        "Сочетание " + (currentHotkey + 1) +
+        " из " + hotkeys.length;
+
+    document.getElementById("hotkeyQuestion")
+        .textContent = task.question;
+
+    document.getElementById("hotkeyCombination")
+        .innerHTML =
+        '<span class="keyboard-key">Ctrl</span>' +
+        ' + ' +
+        '<span class="keyboard-key">' +
+        task.key +
+        '</span>';
+
+    document.getElementById("hotkeyHint")
+        .textContent = task.hint;
+
+    hotkeyInput.value = "";
+    hotkeyResult.textContent = "";
+
+    nextHotkey.classList.add("hidden");
+
+    hotkeyInput.focus();
+
+}
+
+// Переход к горячим клавишам
+
+nextTyping.addEventListener("click", function() {
+
+    document.getElementById("typingSection")
+        .classList.add("hidden");
+
+    hotkeysSection.classList.remove("hidden");
+
+    currentHotkey = 0;
+showHotkey();
+
+});
+
+// Проверка сочетания клавиш
+
+hotkeyInput.addEventListener("keydown", function(event) {
+
+    if (!event.ctrlKey) return;
+
+    event.preventDefault();
+
+    if (hotkeyCompleted  event.repeat) return;
+
+    if (event.code === "ControlLeft" 
+        event.code === "ControlRight") return;
+
+    const task = hotkeys[currentHotkey];
+
+    if (event.code === task.code &&
+        !event.altKey &&
+        !event.shiftKey &&
+        !event.metaKey) {
+
+        hotkeyCompleted = true;
+
+        hotkeyResult.textContent =
+            "✓ Правильно! Вы нажали нужные клавиши!";
+
+        hotkeyResult.style.color = "green";
+
+        nextHotkey.classList.remove("hidden");
+
+        if (currentHotkey === hotkeys.length - 1) {
+
+            nextHotkey.textContent = "Завершить урок";
+
+        } else {
+
+            nextHotkey.textContent = "Следующее сочетание";
+
+        }
+
+    } else {
+
+        hotkeyResult.textContent =
+            "Неверное сочетание. Попробуйте ещё раз!";
+
+        hotkeyResult.style.color = "red";
+
+    }
+
+});
+
+// Следующее задание
+
+nextHotkey.addEventListener("click", function() {
+
+    currentHotkey++;
+
+    if (currentHotkey < hotkeys.length) {
+
+        showHotkey();
+
+    } else {
+
+        hotkeysSection.classList.add("hidden");
+
+        document.getElementById("typingFinish")
+            .classList.remove("hidden");
+
+        localStorage.setItem("typingLesson", "completed");
+
+    }
+
+});
+
+// Запуск тренажёра
+
+startTyping("easy");
