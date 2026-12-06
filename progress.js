@@ -1,11 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const lessons = [
-        ["mouseLesson", "mouseStatus"],
-        ["keyboardLesson", "keyboardStatus"],
-        ["filesLesson", "filesStatus"],
-        ["internetLesson", "internetStatus"],
-        ["safetyLesson", "safetyStatus"]
+    ["mouseLesson", "mouseStatus"],
+    ["keyboardLesson", "keyboardStatus"],
+    ["filesLesson", "filesStatus"],
+    ["internetLesson", "internetStatus"],
+    ["safetyLesson", "safetyStatus"],
+    ["typingLesson", "typingStatus"]
+
     ];
 
     let completed = 0;
@@ -77,7 +79,7 @@ document.getElementById("resetProgress").addEventListener("click", function () {
         localStorage.removeItem("filesLesson");
         localStorage.removeItem("internetLesson");
         localStorage.removeItem("safetyLesson");
-
+        localStorage.removeItem("typingLesson");
         location.reload();
 
     }
