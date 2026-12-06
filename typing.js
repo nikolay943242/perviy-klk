@@ -524,17 +524,55 @@ function generateFreeText() {
 
     result.textContent = "";
 
-    let generated = [];
+let generated = [];
 
-    for (let i = 0; i < count; i++) {
+const generators = [];
 
-        let item = parts[Math.floor(Math.random() * parts.length)];
+if (lower) {
+    generators.push(function() {
+        return words[Math.floor(Math.random() * words.length)];
+    });
+}
 
-        generated.push(item);
+if (upper) {
+    generators.push(function() {
+        return words[Math.floor(Math.random() * words.length)]
+            .toUpperCase();
+    });
+}
 
-    }
+if (punctuation) {
+    generators.push(function() {
+        return signs[Math.floor(Math.random() * signs.length)];
+    });
+}
 
-    return generated.join(" ");
+if (numbers) {
+    generators.push(function() {
+        return String(Math.floor(Math.random() * 1000));
+    });
+}
+
+for (let i = 0; i < count; i++) {
+
+    const generator =
+        generators[i % generators.length];
+
+    generated.push(generator());
+
+}
+
+for (let i = generated.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    const temp = generated[i];
+    generated[i] = generated[j];
+    generated[j] = temp;
+
+}
+
+return generated.join(" ");  
 
 }
 
@@ -565,15 +603,101 @@ function updateTypingHint() {
 
     const hint = document.getElementById("typingHint");
     const hintText = document.getElementById("typingHintText");
+    const hintKeys = document.getElementById("typingHintKeys");
 
     const enabled = document.getElementById("freeHints").checked;
-
     const char = currentText[typingInput.value.length];
+
+    hintKeys.innerHTML = "";
 
     if (currentLevel !== "free") {
         hint.classList.add("hidden");
         return;
     }
+
+    if (!enabled) {
+        hint.classList.add("hidden");
+        return;
+    }
+
+    if (!char) {
+        hint.classList.add("hidden");
+        return;
+    }
+
+    hint.classList.remove("hidden");
+
+    const signs = {
+        ".": ["."],
+        ",": ["Shift", "."],
+        "!": ["Shift", "1"],
+        '"': ["Shift", "2"],
+        "№": ["Shift", "3"],
+        ";": ["Shift", "4"],
+        "%": ["Shift", "5"],
+        ":": ["Shift", "6"],
+        "?": ["Shift", "7"],
+        "(": ["Shift", "9"],
+        ")": ["Shift", "0"]
+    };
+
+    let keys = [];
+
+    if (signs[char]) {
+
+        keys = signs[char];
+
+        hintText.textContent =
+            "Чтобы напечатать «" + char +
+            "», нажмите " + keys.join(" + ") + ".";
+
+    } else if (/[А-ЯЁ]/.test(char)) {
+
+        keys = ["Shift", char];
+
+        hintText.textContent =
+            "Выключите Caps Lock. Удерживайте Shift и нажмите букву " + char + ".";
+
+    } else if (/[а-яё]/.test(char)) {
+
+        keys = [char.toUpperCase()];
+
+        hintText.textContent =
+            "Выключите Caps Lock и нажмите букву " + char + " без Shift.";
+
+    } else if (char === " ") {
+
+        keys = ["Пробел"];
+
+        hintText.textContent = "Нажмите пробел.";
+
+    } else {
+
+        keys = [char];
+
+        hintText.textContent =
+            "Нажмите клавишу " + char + ".";
+
+    }
+
+    keys.forEach(function(key, index) {
+
+        if (index > 0) {
+            const plus = document.createElement("strong");
+            plus.textContent = "+";
+            hintKeys.appendChild(plus);
+        }
+
+        const element = document.createElement("span");
+
+        element.className = "hint-key";
+        element.textContent = key;
+
+        hintKeys.appendChild(element);
+
+    });
+
+}
 
     if (!enabled) {
         hint.classList.add("hidden");
