@@ -49,10 +49,30 @@ function startTyping(level) {
 
     currentLevel = level;
 
-    const variants = texts[level];
+const freeSettings = document.getElementById("freeSettings");
 
-    currentText =
-        variants[Math.floor(Math.random() * variants.length)];
+    freeSettings.classList.toggle("hidden", level !== "free");
+
+    if (level === "free") {
+
+        currentText = generateFreeText();
+
+        if (!currentText) {
+            typingInput.value = "";
+            typingInput.disabled = true;
+            typingText.textContent = "";
+            nextTyping.classList.add("hidden");
+            return;
+        }
+
+    } else {
+
+        const variants = texts[level];
+
+        currentText =
+            variants[Math.floor(Math.random() * variants.length)];
+
+    }
 
     startTime = null;
     timer = null;
@@ -88,6 +108,7 @@ function startTyping(level) {
 // Подсветка символов
 
 function renderText() {
+    updateTypingHint();
 
     typingText.innerHTML = "";
 
@@ -444,6 +465,169 @@ nextHotkey.addEventListener("click", function() {
     }
 
 });
+
+// ========================================
+// СВОБОДНЫЙ РЕЖИМ
+// ========================================
+
+function generateFreeText() {
+
+    const lower = document.getElementById("freeLower").checked;
+    const upper = document.getElementById("freeUpper").checked;
+    const punctuation = document.getElementById("freePunctuation").checked;
+    const numbers = document.getElementById("freeNumbers").checked;
+    const length = document.getElementById("freeLength").value;
+
+    const result = document.getElementById("freeSettingsResult");
+
+    const words = [
+        "мама", "дом", "окно", "книга",
+        "стол", "солнце", "компьютер",
+        "телефон", "интернет", "работа",
+        "семья", "город", "школа",
+        "привет", "погода", "друзья"
+    ];
+
+    const signs = [".", ",", "!", "?", ":", ";", '"', "(", ")"];
+
+    let count = 10;
+
+    if (length === "short") count = 5;
+    if (length === "long") count = 20;
+
+    let parts = [];
+
+    if (lower) {
+        parts.push(words[Math.floor(Math.random() * words.length)]);
+    }
+
+    if (upper) {
+        parts.push(words[Math.floor(Math.random() * words.length)].toUpperCase());
+    }
+
+    if (punctuation) {
+        parts.push(signs[Math.floor(Math.random() * signs.length)]);
+    }
+
+    if (numbers) {
+        parts.push(String(Math.floor(Math.random() * 1000)));
+    }
+
+    if (parts.length === 0) {
+
+        result.textContent = "Выберите хотя бы один параметр тренировки.";
+        result.style.color = "red";
+
+        return "";
+
+    }
+
+    result.textContent = "";
+
+    let generated = [];
+
+    for (let i = 0; i < count; i++) {
+
+        let item = parts[Math.floor(Math.random() * parts.length)];
+
+        generated.push(item);
+
+    }
+
+    return generated.join(" ");
+
+}
+
+// Кнопка свободного режима
+
+document.getElementById("freeLevel")
+    .addEventListener("click", function() {
+
+        startTyping("free");
+
+    });
+
+// Генерация нового текста
+
+document.getElementById("generateFreeText")
+    .addEventListener("click", function() {
+
+        startTyping("free");
+
+    });
+
+
+// ========================================
+// ПОДСКАЗКИ ПО КЛАВИАТУРЕ
+// ========================================
+
+function updateTypingHint() {
+
+    const hint = document.getElementById("typingHint");
+    const hintText = document.getElementById("typingHintText");
+
+    const enabled = document.getElementById("freeHints").checked;
+
+    const char = currentText[typingInput.value.length];
+
+    if (currentLevel !== "free") {
+        hint.classList.add("hidden");
+        return;
+    }
+
+    if (!enabled) {
+        hint.classList.add("hidden");
+        return;
+    }
+
+    if (!char) {
+        hint.classList.add("hidden");
+        return;
+    }
+
+    hint.classList.remove("hidden");
+
+    const signs = {
+        ".": "Нажмите клавишу точки рядом с правым Shift.",
+        ",": "Удерживайте Shift и нажмите клавишу точки.",
+        "!": "Удерживайте Shift и нажмите 1.",
+        '"': "Удерживайте Shift и нажмите 2.",
+        ";": "Удерживайте Shift и нажмите 4.",
+        ":": "Удерживайте Shift и нажмите 6.",
+        "?": "Удерживайте Shift и нажмите 7.",
+        "(": "Удерживайте Shift и нажмите 9.",
+        ")": "Удерживайте Shift и нажмите 0."
+    };
+
+    if (signs[char]) {
+
+        hintText.textContent = signs[char];
+
+    } else if (/[А-ЯЁ]/.test(char)) {
+
+        hintText.textContent =
+            "Выключите Caps Lock. Удерживайте Shift и нажмите букву " + char + ".";
+
+    } else if (/[а-яё]/.test(char)) {
+
+        hintText.textContent =
+            "Выключите Caps Lock и нажмите букву " + char + " без Shift.";
+
+    } else if (char === " ") {
+
+        hintText.textContent = "Нажмите пробел.";
+
+    } else {
+
+        hintText.textContent = "Нажмите клавишу " + char + ".";
+
+    }
+
+}
+
+document.getElementById("freeHints")
+    .addEventListener("change", updateTypingHint);
+
 
 // Запуск тренажёра
 
