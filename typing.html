@@ -28,10 +28,56 @@
             <p>Выберите уровень сложности:</p>
 
             <div class="typing-levels">
-                <button id="easyLevel">Лёгкий</button>
-                <button id="mediumLevel">Средний</button>
-                <button id="hardLevel">Сложный</button>
-            </div>
+    <button id="easyLevel">Лёгкий</button>
+    <button id="mediumLevel">Средний</button>
+    <button id="hardLevel">Сложный</button>
+    <button id="freeLevel">Свободный</button>
+</div>
+
+<div id="freeSettings" class="hidden">
+
+    <h3>Настройки тренировки</h3>
+
+    <label>
+        <input type="checkbox" id="freeLower" checked>
+        Строчные буквы (а, б, в)
+    </label>
+
+    <label>
+        <input type="checkbox" id="freeUpper" checked>
+        Заглавные буквы (А, Б, В)
+    </label>
+
+    <label>
+        <input type="checkbox" id="freePunctuation" checked>
+        Знаки препинания
+    </label>
+
+    <label>
+        <input type="checkbox" id="freeNumbers">
+        Цифры (0–9)
+    </label>
+
+    <label>
+        <input type="checkbox" id="freeHints" checked>
+        Показывать подсказки
+    </label>
+
+    <p>Длина текста:</p>
+
+    <select id="freeLength">
+        <option value="short">Короткий</option>
+        <option value="medium" selected>Средний</option>
+        <option value="long">Длинный</option>
+    </select>
+
+    <button id="generateFreeText">
+        Сгенерировать текст
+    </button>
+
+    <p id="freeSettingsResult"></p>
+
+</div>
 
             <div class="typing-stats">
 
@@ -60,6 +106,15 @@
             <p>Напечатайте следующий текст:</p>
 
             <div id="typingText"></div>
+            <div id="typingHint" class="hidden">
+
+    <h3>💡 Подсказка</h3>
+
+    <p id="typingHintText"></p>
+
+    <div id="typingHintKeys"></div>
+
+</div>
 
             <textarea
                 id="typingInput"
