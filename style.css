@@ -922,3 +922,14 @@ input:focus {
 #nextHotkey.hidden {
     display: none !important;
 }
+/* СТАТУС ТРЕНАЖЁРА ПЕЧАТИ */
+
+#typingStatus {
+    color: gray;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#typingStatus.completed {
+    color: green;
+}
