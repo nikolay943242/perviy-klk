@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр печати — Первый клик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <h1>⌨️ Тренажёр печати</h1>
+
+        <p>
+            Научимся быстро печатать текст
+            и пользоваться горячими клавишами.
+        </p>
+
+        <!-- Тренажёр печати -->
+
+        <section id="typingSection" class="typing-section">
+
+            <h2>Задание 1. Скорость печати</h2>
+
+            <p>Выберите уровень сложности:</p>
+
+            <div class="typing-levels">
+                <button id="easyLevel">Лёгкий</button>
+                <button id="mediumLevel">Средний</button>
+                <button id="hardLevel">Сложный</button>
+            </div>
+
+            <div class="typing-stats">
+
+                <div>
+                    <p>Время</p>
+                    <strong id="typingTime">0 сек.</strong>
+                </div>
+
+                <div>
+                    <p>Скорость</p>
+                    <strong id="typingSpeed">0 симв./мин.</strong>
+                </div>
+
+                <div>
+                    <p>Ошибки</p>
+                    <strong id="typingErrors">0</strong>
+                </div>
+
+                <div>
+                    <p>Точность</p>
+                    <strong id="typingAccuracy">100%</strong>
+                </div>
+
+            </div>
+
+            <p>Напечатайте следующий текст:</p>
+
+            <div id="typingText"></div>
+
+            <textarea
+                id="typingInput"
+                placeholder="Начните печатать здесь..."
+                rows="5"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Поле для тренировки печати"
+            ></textarea>
+
+            <div class="typing-progress-container">
+                <div id="typingProgress"></div>
+            </div>
+
+            <p id="typingResult"></p>
+
+            <button id="restartTyping">
+                Начать заново
+            </button>
+
+            <button id="nextTyping" class="hidden">
+                Перейти к горячим клавишам
+            </button>
+
+        </section>
+
+        <!-- Тренажёр горячих клавиш -->
+
+        <section id="hotkeysSection" class="typing-section hidden">
+
+            <h2>Задание 2. Горячие клавиши</h2>
+
+            <p>
+                Горячие клавиши помогают выполнять
+                действия на компьютере быстрее.
+            </p>
+
+            <p id="hotkeyNumber"></p>
+
+            <h3 id="hotkeyQuestion"></h3>
+
+            <div id="hotkeyCombination"></div>
+
+            <p id="hotkeyHint"></p>
+
+            <textarea
+                id="hotkeyInput"
+                placeholder="Нажмите сюда и выполните сочетание клавиш"
+                rows="3"
+                aria-label="Поле тренировки горячих клавиш"
+            ></textarea>
+
+            <p id="hotkeyResult"></p>
+
+            <button id="nextHotkey" class="hidden">
+                Следующее сочетание
+            </button>
+
+        </section>
+
+        <!-- Завершение урока -->
+
+        <section id="typingFinish" class="hidden">
+
+            <h2>🎉 Поздравляем! Урок пройден!</h2>
+
+            <p>
+                Теперь вы умеете быстрее печатать
+                и пользоваться горячими клавишами.
+            </p>
+
+            <a href="index.html" class="lesson-link">
+                Вернуться на главную
+            </a>
+
+        </section>
+
+        <p>
+            <a href="index.html">
+                ← Вернуться к выбору уроков
+            </a>
+        </p>
+
+    </main>
+
+    <script src="typing.js"></script>
+
+</body>
+
+</html>
