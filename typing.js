@@ -699,59 +699,8 @@ function updateTypingHint() {
 
 }
 
-    if (!enabled) {
-        hint.classList.add("hidden");
-        return;
-    }
-
-    if (!char) {
-        hint.classList.add("hidden");
-        return;
-    }
-
-    hint.classList.remove("hidden");
-
-    const signs = {
-        ".": "Нажмите клавишу точки рядом с правым Shift.",
-        ",": "Удерживайте Shift и нажмите клавишу точки.",
-        "!": "Удерживайте Shift и нажмите 1.",
-        '"': "Удерживайте Shift и нажмите 2.",
-        ";": "Удерживайте Shift и нажмите 4.",
-        ":": "Удерживайте Shift и нажмите 6.",
-        "?": "Удерживайте Shift и нажмите 7.",
-        "(": "Удерживайте Shift и нажмите 9.",
-        ")": "Удерживайте Shift и нажмите 0."
-    };
-
-    if (signs[char]) {
-
-        hintText.textContent = signs[char];
-
-    } else if (/[А-ЯЁ]/.test(char)) {
-
-        hintText.textContent =
-            "Выключите Caps Lock. Удерживайте Shift и нажмите букву " + char + ".";
-
-    } else if (/[а-яё]/.test(char)) {
-
-        hintText.textContent =
-            "Выключите Caps Lock и нажмите букву " + char + " без Shift.";
-
-    } else if (char === " ") {
-
-        hintText.textContent = "Нажмите пробел.";
-
-    } else {
-
-        hintText.textContent = "Нажмите клавишу " + char + ".";
-
-    }
-
-}
-
 document.getElementById("freeHints")
     .addEventListener("change", updateTypingHint);
-
 
 // Запуск тренажёра
 
