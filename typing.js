@@ -379,9 +379,9 @@ hotkeyInput.addEventListener("keydown", function(event) {
 
     event.preventDefault();
 
-    if (hotkeyCompleted  event.repeat) return;
+    if (hotkeyCompleted || event.repeat) return;
 
-    if (event.code === "ControlLeft" 
+    if (event.code === "ControlLeft" ||
         event.code === "ControlRight") return;
 
     const task = hotkeys[currentHotkey];
