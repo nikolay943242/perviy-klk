@@ -933,3 +933,159 @@ input:focus {
 #typingStatus.completed {
     color: green;
 }
+/* ========================================
+   ОФОРМЛЕНИЕ СВОБОДНОГО РЕЖИМА
+   ======================================== */
+
+#freeSettings {
+    background: #f0f5fa;
+    border: 1px solid #d5e3f0;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+#freeSettings h3 {
+    font-size: 25px;
+    color: #0056b3;
+    margin: 0 0 20px;
+}
+
+#freeSettings label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin: 10px 0;
+    background: white;
+    border: 2px solid #dddddd;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#freeSettings label:hover {
+    border-color: #007bff;
+    background: #f5faff;
+}
+
+#freeSettings label:has(input:checked) {
+    border-color: #90bfff;
+    background: #ffffff;
+}
+
+#freeSettings input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    accent-color: #007bff;
+    cursor: pointer;
+}
+
+#freeSettings p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0 10px;
+}
+
+#freeLength {
+    width: 100%;
+    padding: 15px;
+    font-size: 20px;
+    background: white;
+    border: 2px solid #b8c9db;
+    border-radius: 10px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#generateFreeText {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#generateFreeText:hover {
+    background: #0056b3;
+}
+
+/* Оформление подсказок */
+
+#typingHint {
+    background: #eef5ff;
+    border: 2px solid #90bfff;
+    border-left: 6px solid #007bff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+#typingHint h3 {
+    color: #0056b3;
+    font-size: 23px;
+    margin: 0 0 15px;
+}
+
+#typingHintText {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+#typingHintKeys {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.hint-key {
+    display: inline-block;
+    min-width: 35px;
+    padding: 12px 18px;
+    background: white;
+    color: #333333;
+    border: 2px solid #aaaaaa;
+    border-bottom: 5px solid #888888;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#freeSettings.hidden,
+#typingHint.hidden {
+    display: none !important;
+}
+
+/* Настройки в две колонки */
+
+@media (min-width: 700px) {
+    #freeSettings {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    #freeSettings label {
+        margin: 0;
+    }
+
+    #freeSettings h3,
+    #freeSettings p,
+    #freeLength,
+    #generateFreeText,
+    #freeSettings label:last-of-type {
+        grid-column: 1 / -1;
+    }
+}
