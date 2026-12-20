@@ -659,74 +659,202 @@ document.getElementById("shutdownButton")
 function createCalculator() {
 
     windowContent.innerHTML = `
-        <h2>Калькулятор</h2>
+        <div class="win-calculator">
 
-        <input type="number" id="numberOne"
-               placeholder="Первое число">
+            <div id="calcHistory"></div>
 
-        <select id="mathOperation">
-            <option value="+">+</option>
-            <option value="-">−</option>
-            <option value="*">×</option>
-            <option value="/">÷</option>
-        </select>
+            <div id="calcDisplay" aria-live="polite">0</div>
 
-        <input type="number" id="numberTwo"
-               placeholder="Второе число">
+            <div class="calc-buttons">
 
-        <button id="calculateButton">
-            Вычислить
-        </button>
+                <button class="calc-clear">C</button>
+                <button>⌫</button>
+                <button>±</button>
+                <button class="calc-operation">÷</button>
 
-        <p id="calculatorResult"></p>
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button class="calc-operation">×</button>
+
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button class="calc-operation">−</button>
+
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button class="calc-operation">+</button>
+
+                <button>0</button>
+                <button>,</button>
+                <button class="calc-equals">=</button>
+
+            </div>
+
+        </div>
     `;
 
-    document.getElementById("calculateButton")
-        .addEventListener("click", function () {
+    const display = document.getElementById("calcDisplay");
+    const history = document.getElementById("calcHistory");
 
-            const first = document.getElementById("numberOne");
+    let current = "0";
+    let first = null;
+    let operation = null;
+    let newNumber = false;
 
-            const second = document.getElementById("numberTwo");
+    function updateDisplay() {
+        display.textContent = current.replace(".", ",");
+    }
 
-            const operation =
-                document.getElementById("mathOperation").value;
+    function calculate() {
 
-            const output =
-                document.getElementById("calculatorResult");
+        const second = Number(current);
+        let result;
 
-            if (first.value === "" || second.value === "") {
+        if (operation === "+") result = first + second;
+        if (operation === "−") result = first - second;
+        if (operation === "×") result = first * second;
 
-                output.textContent = "Введите оба числа.";
+        if (operation === "÷") {
 
-                return;
+            if (second === 0) {
 
+                history.textContent = "На ноль делить нельзя";
+                current = "0";
+                first = null;
+                operation = null;
+                newNumber = true;
+
+                updateDisplay();
+                return false;
             }
 
-            const a = Number(first.value);
-            const b = Number(second.value);
+            result = first / second;
+        }
 
-            let answer;
+        history.textContent =
+            `${first} ${operation} ${second} =`.replaceAll(".", ",");
 
-            if (operation === "+") answer = a + b;
-            if (operation === "-") answer = a - b;
-            if (operation === "*") answer = a * b;
+        current = String(Number(result.toPrecision(12)));
 
-            if (operation === "/") {
+        first = null;
+        operation = null;
+        newNumber = true;
 
-                if (b === 0) {
+        updateDisplay();
+        return true;
+    }
 
-                    output.textContent =
-                        "На ноль делить нельзя.";
+    function pressKey(key) {
 
-                    return;
+        // Ввод цифр
 
+        if (/^[0-9]$/.test(key)) {
+
+            if (newNumber  current === "0") {
+
+                if (newNumber && !operation) {
+                    history.textContent = "";
                 }
 
-                answer = a / b;
+                current = key;
+                newNumber = false;
 
+            } else if (current.length < 12) {
+
+                current += key;
+            }
+        }
+
+        // Очистка
+
+        else if (key === "C") {
+
+            current = "0";
+            first = null;
+            operation = null;
+            newNumber = false;
+            history.textContent = "";
+        }
+
+        // Удаление последней цифры
+
+        else if (key === "⌫") {
+
+            if (!newNumber) {
+
+                current = current.slice(0, -1);
+
+                if (current === ""  current === "-") {
+                    current = "0";
+                }
+            }
+        }
+
+        // Изменение знака числа
+
+        else if (key === "±") {
+
+            if (newNumber && operation) return;
+
+            current = String(-Number(current));
+        }
+
+        // Дробные числа
+
+        else if (key === ",") {
+
+            if (newNumber) {
+
+                current = "0";
+                newNumber = false;
+
+                if (!operation) history.textContent = "";
             }
 
-            output.textContent = "Результат: " + answer;
+            if (!current.includes(".")) {
+                current += ".";
+            }
+        }
+
+        // Математические операции
+
+        else if (["+", "−", "×", "÷"].includes(key)) {
+
+            if (operation && !newNumber) {
+                if (!calculate()) return;
+            }
+
+            first = Number(current);
+            operation = key;
+            newNumber = true;
+
+            history.textContent =
+                current.replace(".", ",") + " " + key;
+        }
+
+        // Получение результата
+
+        else if (key === "=") {
+
+            if (operation && !newNumber) {
+                calculate();
+            }
+        }
+
+        updateDisplay();
+    }
+
+    windowContent.querySelectorAll(".calc-buttons button")
+        .forEach(button => {
+
+            button.type = "button";
+
+            button.addEventListener("click", function () {
+                pressKey(button.textContent.trim());
+            });
 
         });
 
