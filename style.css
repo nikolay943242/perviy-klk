@@ -1089,3 +1089,279 @@ input:focus {
         grid-column: 1 / -1;
     }
 }
+/* ========================================
+   СПЕЦИАЛЬНЫЕ ВОЗМОЖНОСТИ
+   ======================================== */
+
+:root {
+    --text-scale: 1;
+}
+
+/* Верхняя панель */
+
+#accessibilityPanel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    background-color: #e8f2ff;
+    border-bottom: 2px solid #c5dcf5;
+}
+
+/* Кнопки панели */
+
+#accessibilityPanel button {
+    background-color: white;
+    color: #174b85;
+    border: 2px solid #3978bd;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0;
+    cursor: pointer;
+    min-height: 52px;
+}
+
+#accessibilityPanel button:hover {
+    background-color: #d3e6ff;
+    transform: none;
+}
+
+#accessibilityPanel #speakButton {
+    background-color: #1265b5;
+    color: white;
+}
+
+#accessibilityPanel #fontIncrease {
+    font-size: 25px;
+}
+
+#accessibilityPanel #fontDecrease {
+    font-size: 21px;
+}
+
+#accessibilityMessage {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    font-size: 20px;
+}
+
+#accessibilityMessage:empty {
+    display: none;
+}
+
+/* ========================================
+   ИЗМЕНЕНИЕ РАЗМЕРА ТЕКСТА
+   ======================================== */
+
+body h1 {
+    font-size: calc(52px * var(--text-scale));
+    overflow-wrap: anywhere;
+}
+
+body h2 {
+    font-size: calc(32px * var(--text-scale));
+}
+
+body main h3 {
+    font-size: calc(26px * var(--text-scale)) !important;
+}
+
+body main p,
+body header p,
+body main label {
+    font-size: calc(21px * var(--text-scale)) !important;
+    line-height: 1.6;
+}
+
+body main .instruction {
+    font-size: calc(24px * var(--text-scale)) !important;
+}
+
+body main button,
+body main a,
+body main select {
+    font-size: calc(20px * var(--text-scale)) !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body main input[type="text"],
+body main textarea {
+    font-size: calc(25px * var(--text-scale)) !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+body main #typingText {
+    font-size: calc(28px * var(--text-scale)) !important;
+}
+
+body main .file-item {
+    font-size: calc(23px * var(--text-scale));
+}
+
+/* Видимое выделение при управлении клавиатурой */
+
+body :focus-visible {
+    outline: 4px solid #d97706 !important;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ
+   ======================================== */
+
+body.high-contrast {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.high-contrast header,
+body.high-contrast main,
+body.high-contrast #accessibilityPanel,
+body.high-contrast main div,
+body.high-contrast main section {
+    background: #000000 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast p,
+body.high-contrast label,
+body.high-contrast strong {
+    color: #ffffff !important;
+}
+
+body.high-contrast .lesson,
+body.high-contrast .training,
+body.high-contrast .typing-section,
+body.high-contrast #safetyTask,
+body.high-contrast .browser,
+body.high-contrast .file-explorer,
+body.high-contrast #scrollBox,
+body.high-contrast #dropZone,
+body.high-contrast #dragObject,
+body.high-contrast .file-item {
+    border: 3px solid white !important;
+}
+
+body.high-contrast button,
+body.high-contrast .lesson button,
+body.high-contrast .lesson a.lesson-link,
+body.high-contrast #accessibilityPanel button,
+body.high-contrast #accessibilityPanel #speakButton,
+body.high-contrast #safetyAnswers button,
+body.high-contrast #resetProgress,
+body.high-contrast #generateFreeText,
+body.high-contrast #restartTyping,
+body.high-contrast #restoreFolder,
+body.high-contrast .finish-button,
+body.high-contrast .lesson-link {
+    background: #ffeb3b !important;
+    color: #000000 !important;
+    border: 3px solid white !important;
+    font-weight: bold;
+}
+
+body.high-contrast input,
+body.high-contrast textarea,
+body.high-contrast select {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 3px solid #ffffff !important;
+}
+
+body.high-contrast input::placeholder,
+body.high-contrast textarea::placeholder {
+    color: #dddddd;
+}
+
+body.high-contrast a {
+    color: #ffeb3b !important;
+}
+
+body.high-contrast main #progressBar,
+body.high-contrast main #typingProgress {
+    background: #ffeb3b !important;
+}
+
+body.high-contrast main .progress-container,
+body.high-contrast main .typing-progress-container {
+    border: 2px solid white;
+}
+
+body.high-contrast main .file-item.selected,
+body.high-contrast .typing-levels button.active {
+    outline: 5px solid #00ffff;
+}
+
+body.high-contrast .typing-correct {
+    background: black;
+    color: #6aff80;
+}
+
+body.high-contrast .typing-wrong {
+    background: #ffffff;
+    color: #990000;
+    text-decoration: underline;
+}
+
+body.high-contrast .typing-current {
+    background: #ffeb3b;
+    color: black;
+}
+
+body.high-contrast :focus-visible {
+    outline: 4px solid #00ffff !important;
+}
+
+/* ========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    #accessibilityPanel {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    #accessibilityPanel button {
+        font-size: 17px;
+        padding: 12px;
+    }
+
+    .lessons {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    body h1 {
+        font-size: calc(32px * var(--text-scale));
+    }
+
+    .training {
+        padding: 15px;
+    }
+
+    .browser-toolbar {
+        flex-wrap: wrap;
+    }
+
+    #dropZone {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}
