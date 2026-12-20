@@ -1,1 +1,387 @@
+/* ======================================
+   ВИРТУАЛЬНЫЙ РАБОЧИЙ СТОЛ
+   ====================================== */
 
+.desktop-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Панель заданий */
+
+.desktop-training {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.desktop-training h2 {
+    color: #1558a6;
+    margin-top: 0;
+}
+
+#desktopHint {
+    background: #fff3cd;
+    color: #664d03;
+    border: 2px solid #e8c252;
+    padding: 15px 25px;
+    border-radius: 12px;
+}
+
+#desktopResult {
+    font-weight: bold;
+    color: #18783c;
+}
+
+/* Фон рабочего стола */
+
+#virtualDesktop {
+    position: relative;
+    height: 720px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 5px solid #263648;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 30%,
+            #5dd4ff 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 40% 90%,
+            #1355bc 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #072c67,
+            #087dcc 60%,
+            #092c79
+        );
+}
+
+/* Ярлыки */
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 12px;
+    padding: 18px;
+    height: calc(100% - 75px);
+    box-sizing: border-box;
+}
+
+#virtualDesktop .desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 145px;
+    min-height: 95px;
+    padding: 8px;
+    margin: 0;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: white;
+    text-shadow: 1px 1px 4px #000000;
+    font-size: 17px !important;
+    cursor: pointer;
+}
+
+.desktop-icon span {
+    font-size: 45px;
+    margin-bottom: 7px;
+}
+
+#virtualDesktop .desktop-icon:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.5);
+    transform: none;
+}
+
+/* Панель задач */
+
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 65px;
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: rgba(240,247,255,0.96);
+    border-top: 1px solid #ffffff;
+
+    z-index: 20;
+}
+
+/* Кнопка Пуск */
+
+#startButton {
+    background: #1265b5;
+    color: white;
+    padding: 12px 20px;
+    margin: 0;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#startButton:hover {
+    background: #084f96;
+    transform: none;
+}
+
+#runningApps {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    min-width: 0;
+}
+
+#runningApps button {
+    background: #d7e8ff;
+    border-bottom: 4px solid #1265b5;
+    padding: 10px;
+    margin: 0;
+}
+
+/* Часы */
+
+#desktopClock {
+    text-align: center;
+    font-size: 16px;
+    color: #222222;
+    margin-left: auto;
+}
+
+/* Меню Пуск */
+
+#startMenu {
+    position: absolute;
+    bottom: 78px;
+    left: 15px;
+
+    width: 420px;
+    max-width: calc(100% - 30px);
+
+    box-sizing: border-box;
+    background: #f5f9ff;
+    padding: 25px;
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+
+    z-index: 15;
+}
+
+#startMenu h3 {
+    margin-top: 0;
+    color: #18395c;
+}
+
+.start-apps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.start-apps button {
+    min-height: 90px;
+    background: white;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0;
+}
+
+.start-apps button:hover {
+    background: #dbeaff;
+    transform: none;
+}
+
+.start-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #cccccc;
+}
+
+#shutdownButton {
+    background: #e5e9ef;
+    color: #222222;
+    font-size: 16px !important;
+    margin: 0;
+    padding: 12px;
+}
+
+/* Окно программы */
+
+#desktopWindow {
+    position: absolute;
+    top: 60px;
+    left: 18%;
+    width: 70%;
+    height: 65%;
+
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+
+    z-index: 10;
+}
+
+#windowHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #e5effc;
+    padding-left: 15px;
+    min-height: 48px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+#windowTitle {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.window-controls {
+    display: flex;
+}
+
+#virtualDesktop .window-controls button {
+    background: transparent;
+    color: #222222;
+    border-radius: 0;
+    padding: 12px 17px;
+    margin: 0;
+    transform: none;
+}
+
+.window-controls button:hover {
+    background: #cbdced !important;
+}
+
+#virtualDesktop #closeWindow:hover {
+    background: #d32f2f !important;
+    color: white !important;
+}
+
+#windowContent {
+    padding: 20px;
+    height: calc(100% - 48px);
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+/* Поле Блокнота */
+
+#desktopNotepad {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: none;
+    padding: 15px;
+    font-size: 24px;
+    resize: none;
+    font-family: Arial, sans-serif;
+}
+
+/* Развёрнутое окно */
+
+#desktopWindow.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100% - 65px) !important;
+    border-radius: 0;
+}
+
+/* Подсказка */
+
+#virtualDesktop .desktop-highlight {
+    outline: 5px solid #ffdf00 !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 20px #ffdf00 !important;
+}
+
+/* Завершение урока */
+
+#desktopFinish {
+    background: #e8f5e9;
+    border: 2px solid #28a745;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Скрытие элементов */
+
+#virtualDesktop .hidden,
+#desktopFinish.hidden {
+    display: none !important;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 700px) {
+
+    #virtualDesktop {
+        height: 650px;
+    }
+
+    #virtualDesktop .desktop-icon {
+        width: 110px;
+        font-size: 15px !important;
+    }
+
+    .desktop-icon span {
+        font-size: 35px;
+    }
+
+    #desktopWindow {
+        left: 3%;
+        width: 94%;
+    }
+
+    .start-apps {
+        grid-template-columns: 1fr;
+    }
+
+    #startMenu {
+        max-height: 80%;
+        overflow-y: auto;
+    }
+
+    #desktopClock {
+        display: none;
+    }
+
+}
