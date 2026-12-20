@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ["filesLesson", "filesStatus"],
     ["internetLesson", "internetStatus"],
     ["safetyLesson", "safetyStatus"],
-    ["typingLesson", "typingStatus"]
-
+    ["typingLesson", "typingStatus"],
+    ["desktopLesson", "desktopStatus"]
     ];
 
     let completed = 0;
