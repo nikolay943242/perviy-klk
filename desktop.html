@@ -1,1 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Виртуальный рабочий стол — Первый клик</title>
+
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="desktop.css?v=1">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Виртуальный рабочий стол</h1>
+
+        <p>
+            Учимся самостоятельно пользоваться компьютером
+        </p>
+
+    </header>
+
+    <main class="desktop-page">
+
+        <!-- Панель заданий -->
+
+        <section class="desktop-training">
+
+            <h2 id="desktopTaskNumber">
+                Задание 1 из 10
+            </h2>
+
+            <p id="desktopInstruction" class="instruction">
+                Найдите кнопку «Пуск» в нижней части
+                рабочего стола и нажмите на неё.
+            </p>
+
+            <button id="desktopHint">
+                💡 Показать подсказку
+            </button>
+
+            <p id="desktopResult" role="status"></p>
+
+        </section>
+
+        <!-- Учебный рабочий стол -->
+
+        <div id="virtualDesktop">
+
+            <!-- Ярлыки рабочего стола -->
+
+            <div class="desktop-icons">
+
+                <button class="desktop-icon" id="computerIcon">
+
+                    <span>🖥</span>
+                    Этот компьютер
+
+                </button>
+
+                <button class="desktop-icon" id="documentsIcon">
+
+                    <span>📁</span>
+                    Документы
+
+                </button>
+
+                <button class="desktop-icon" id="notepadIcon">
+
+                    <span>📝</span>
+                    Блокнот
+
+                </button>
+
+                <button class="desktop-icon" id="calculatorIcon">
+
+                    <span>🧮</span>
+                    Калькулятор
+
+                </button>
+
+                <button class="desktop-icon" id="browserIcon">
+
+                    <span>🌐</span>
+                    Интернет
+
+                </button>
+
+                <button class="desktop-icon" id="trashIcon">
+
+                    <span>🗑</span>
+                    Корзина
+
+                </button>
+
+            </div>
+
+            <!-- Окно программы -->
+
+            <div id="desktopWindow" class="hidden">
+
+                <div id="windowHeader">
+
+                    <span id="windowTitle">
+                        Блокнот
+                    </span>
+
+                    <div class="window-controls">
+
+                        <button id="minimizeWindow"
+                                aria-label="Свернуть">
+                            ─
+                        </button>
+
+                        <button id="maximizeWindow"
+                                aria-label="Развернуть">
+                            □
+                        </button>
+
+                        <button id="closeWindow"
+                                aria-label="Закрыть">
+                            ✕
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="windowContent"></div>
+
+            </div>
+
+            <!-- Меню Пуск -->
+
+            <div id="startMenu" class="hidden">
+
+                <h3>Приложения</h3>
+
+                <div class="start-apps">
+
+                    <button id="startNotepad">
+                        📝 Блокнот
+                    </button>
+
+                    <button id="startCalculator">
+                        🧮 Калькулятор
+                    </button>
+
+                    <button id="startExplorer">
+                        📁 Проводник
+                    </button>
+
+                    <button id="startBrowser">
+                        🌐 Интернет
+                    </button>
+
+                </div>
+
+                <div class="start-footer">
+
+                    <span>👤 Пользователь</span>
+
+                    <button id="shutdownButton">
+                        ⏻ Завершение работы
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Панель задач -->
+
+            <div id="taskbar">
+
+                <button id="startButton">
+                    ⊞ Пуск
+                </button>
+
+                <div id="runningApps"></div>
+
+                <div id="desktopClock">
+
+                    <div id="clockTime">00:00</div>
+
+                    <div id="clockDate"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Завершение урока -->
+
+        <section id="desktopFinish" class="hidden">
+
+            <h2>🎉 Поздравляем! Урок пройден!</h2>
+
+            <p>
+                Вы научились пользоваться рабочим столом,
+                запускать программы и управлять окнами.
+            </p>
+
+            <h3>Ваш результат: 10 из 10</h3>
+
+            <a href="index.html" class="lesson-link">
+                Вернуться к урокам
+            </a>
+
+        </section>
+
+        <p>
+
+            <a href="index.html">
+                ← Вернуться к выбору уроков
+            </a>
+
+        </p>
+
+    </main>
+
+    <script src="desktop.js?v=1"></script>
+
+    <script src="accessibility.js?v=1"></script>
+
+</body>
+
+</html>
