@@ -1365,3 +1365,14 @@ body.high-contrast :focus-visible {
     }
 
 }
+/* Статус виртуального рабочего стола */
+
+#desktopStatus {
+    color: gray;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#desktopStatus.completed {
+    color: green;
+}
