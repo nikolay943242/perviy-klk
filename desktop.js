@@ -753,7 +753,7 @@ function createCalculator() {
 
         if (/^[0-9]$/.test(key)) {
 
-            if (newNumber  current === "0") {
+          if (newNumber || current === "0") {
 
                 if (newNumber && !operation) {
                     history.textContent = "";
@@ -787,7 +787,7 @@ function createCalculator() {
 
                 current = current.slice(0, -1);
 
-                if (current === ""  current === "-") {
+                if (current === "" || current === "-") {
                     current = "0";
                 }
             }
