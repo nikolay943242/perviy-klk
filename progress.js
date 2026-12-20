@@ -80,6 +80,7 @@ document.getElementById("resetProgress").addEventListener("click", function () {
         localStorage.removeItem("internetLesson");
         localStorage.removeItem("safetyLesson");
         localStorage.removeItem("typingLesson");
+        localStorage.removeItem("desktopLesson");
         location.reload();
 
     }
